@@ -1,124 +1,58 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#071b2b">
-<meta name="description" content="David Olson — Statistician portfolio">
-<title>David Olson — Statistician</title>
-<style>
-:root{
-  color-scheme:dark;--bg:#071b2b;--panel:#0c293b;--panel2:#10364a;
-  --text:#e9f7fb;--muted:#a8c4d0;--aqua:#72dfdc;--blue:#58a9d6;
-  --line:rgba(160,220,235,.16);--shadow:0 18px 50px rgba(0,8,18,.32);
-}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{margin:0;min-height:100vh;color:var(--text);background:
-radial-gradient(ellipse at 12% 5%,rgba(52,160,190,.18),transparent 35%),
-radial-gradient(ellipse at 88% 36%,rgba(42,119,170,.16),transparent 38%),
-linear-gradient(155deg,#061725 0%,#09283b 55%,#071b2b 100%);
-font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono",monospace;line-height:1.7}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;background-image:
-url("data:image/svg+xml,%3Csvg viewBox='0 0 400 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 55 Q50 35 100 55 T200 55 T300 55 T400 55 M0 105 Q50 85 100 105 T200 105 T300 105 T400 105 M0 155 Q50 135 100 155 T200 155 T300 155 T400 155' fill='none' stroke='%2372dfdc' stroke-width='1'/%3E%3C/svg%3E");
-background-size:400px 200px}
-a{color:inherit;text-decoration:none}.nav-wrap{position:sticky;top:0;z-index:10;background:rgba(5,24,38,.86);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
-nav{max-width:1120px;height:74px;margin:auto;padding:0 28px;display:flex;align-items:center;justify-content:space-between}
-.brand{font-weight:800;letter-spacing:-.06em}.brand span{color:var(--aqua)}
-.nav-links{display:flex;gap:8px;align-items:center;list-style:none;margin:0;padding:0}.nav-links>li{position:relative}
-.nav-link{display:inline-flex;gap:8px;align-items:center;padding:10px 14px;border-radius:10px;color:var(--muted);font-size:.84rem;transition:.2s}
-.nav-link:hover,.nav-link:focus-visible,.nav-link.active{background:rgba(114,223,220,.09);color:var(--text);outline:none}
-.chevron{color:var(--aqua);font-size:.7rem}
-.dropdown{position:absolute;top:calc(100% + 12px);right:0;min-width:245px;padding:8px;background:#0b2a3d;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);opacity:0;visibility:hidden;transform:translateY(8px);transition:.18s}
-.projects-menu:hover .dropdown,.projects-menu:focus-within .dropdown,.projects-menu.open .dropdown{opacity:1;visibility:visible;transform:translateY(0)}
-.dropdown a{display:block;padding:10px 12px;border-radius:9px;color:var(--muted);font-size:.78rem}.dropdown a:hover{background:rgba(114,223,220,.1);color:var(--aqua)}
-.menu-toggle{display:none;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px 11px;font:inherit}
-main{max-width:1120px;margin:auto;padding:0 28px}.hero{min-height:600px;display:grid;grid-template-columns:1.35fr .65fr;gap:58px;align-items:center;padding:85px 0 75px}
-.eyebrow{color:var(--aqua);font-size:.72rem;text-transform:uppercase;letter-spacing:.16em;font-weight:700}
-h1{font-size:clamp(2.7rem,6vw,5.1rem);line-height:1.08;letter-spacing:-.075em;margin:20px 0;max-width:760px}
-h1 .highlight{color:var(--aqua)}.typing-line{color:#8bc8ed;font-size:clamp(.9rem,2vw,1.08rem);min-height:2rem}
-.cursor{display:inline-block;width:8px;height:1.1em;background:var(--aqua);vertical-align:-.18em;margin-left:4px;animation:blink 1s steps(2,start) infinite}
-@keyframes blink{to{visibility:hidden}}
-.intro{max-width:650px;color:var(--muted);font-family:Inter,ui-sans-serif,system-ui,sans-serif;font-size:1.08rem;line-height:1.85;margin:24px 0 30px}
-.actions{display:flex;flex-wrap:wrap;gap:12px}.button{display:inline-flex;align-items:center;justify-content:center;padding:12px 17px;border:1px solid var(--line);border-radius:11px;font-size:.82rem;transition:.2s}
-.button.primary{background:var(--aqua);color:#06212c;border-color:var(--aqua);font-weight:800}.button:hover{transform:translateY(-2px);border-color:var(--aqua)}
-.profile-card{position:relative;padding:28px;border:1px solid rgba(114,223,220,.2);border-radius:24px;background:linear-gradient(145deg,rgba(114,223,220,.09),rgba(255,255,255,.025));box-shadow:var(--shadow);overflow:hidden}
-.profile-card:after{content:"";position:absolute;width:220px;height:220px;border:1px solid rgba(114,223,220,.15);border-radius:50%;right:-90px;top:-105px;box-shadow:0 0 0 22px rgba(114,223,220,.035),0 0 0 44px rgba(114,223,220,.025)}
-.avatar{width:68px;height:68px;display:grid;place-items:center;border-radius:20px;color:var(--aqua);background:rgba(114,223,220,.1);border:1px solid rgba(114,223,220,.25);font-size:1.35rem;margin-bottom:28px}
-.stat{display:flex;justify-content:space-between;gap:15px;padding:15px 0;border-top:1px solid var(--line);font-size:.78rem}.stat span:first-child{color:var(--muted)}.stat strong{text-align:right;font-weight:600}
-section.content-section{padding:70px 0;border-top:1px solid var(--line)}.section-heading{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:28px}
-h2{margin:8px 0 0;font-size:clamp(1.6rem,3vw,2.3rem);letter-spacing:-.06em}.section-note{color:var(--muted);font-size:.78rem;max-width:360px}
-.project-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.project{padding:22px;min-height:220px;border:1px solid var(--line);border-radius:18px;background:rgba(12,41,59,.78);transition:.22s}
-.project:hover{transform:translateY(-4px);border-color:rgba(114,223,220,.45);background:var(--panel2)}
-.number{color:var(--aqua);font-size:.72rem}.project h3{font-size:1rem;margin:22px 0 8px}.project p,.about-copy{color:var(--muted);font-family:Inter,ui-sans-serif,system-ui,sans-serif;font-size:.9rem;line-height:1.75}
-.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:17px}.tag{font-size:.68rem;color:#b7e7eb;border:1px solid rgba(114,223,220,.2);padding:4px 8px;border-radius:20px}
-.about-layout{display:grid;grid-template-columns:1fr 1fr;gap:45px}.skill-list{display:flex;flex-wrap:wrap;gap:9px;align-content:start}.skill{padding:9px 12px;background:rgba(88,169,214,.1);border:1px solid rgba(88,169,214,.2);border-radius:9px;color:#c7e8f5;font-size:.76rem}
-footer{border-top:1px solid var(--line);background:rgba(3,17,28,.48)}.footer-inner{max-width:1120px;margin:auto;padding:35px 28px 42px;display:flex;justify-content:space-between;align-items:center;gap:20px}
-.footer-copy{color:var(--muted);font-size:.76rem}.socials{display:flex;gap:10px}.socials a{padding:9px 13px;border:1px solid var(--line);border-radius:9px;font-size:.78rem;color:var(--muted)}.socials a:hover{color:var(--aqua);border-color:var(--aqua)}
-@media(max-width:760px){nav{height:68px}.menu-toggle{display:block}.nav-links{display:none;position:absolute;top:68px;left:0;right:0;padding:12px 20px 18px;background:#061d2d;border-bottom:1px solid var(--line);align-items:stretch;flex-direction:column}.nav-links.show{display:flex}.nav-link{width:100%;justify-content:space-between}.dropdown{position:static;display:none;opacity:1;visibility:visible;transform:none;margin:4px 0 4px 10px;box-shadow:none}.projects-menu.open .dropdown,.projects-menu:focus-within .dropdown{display:block}.hero{grid-template-columns:1fr;gap:30px;padding:70px 0}.profile-card{max-width:460px}.project-grid{grid-template-columns:1fr}.section-heading{align-items:start;flex-direction:column}.about-layout{grid-template-columns:1fr;gap:22px}.footer-inner{align-items:flex-start;flex-direction:column}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
-</style>
-</head>
-<body>
-<div class="nav-wrap"><nav aria-label="Main navigation">
-  <a class="brand" href="#home">DO<span>.</span></a>
-  <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
-  <ul class="nav-links">
-    <li><a class="nav-link active" href="#home">Home</a></li>
-    <li class="projects-menu"><a class="nav-link projects-trigger" href="#projects" aria-haspopup="true" aria-expanded="false">Projects <span class="chevron">▾</span></a>
-      <div class="dropdown" aria-label="Project pages">
-        <a href="#project-1">01 / Predictive Analytics</a><a href="#project-2">02 / Data Visualization</a><a href="#project-3">03 / Statistical Modeling</a>
-      </div>
-    </li>
-    <li><a class="nav-link" href="#about">About</a></li>
-  </ul>
-</nav></div>
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="David Olson — Applied Statistics, art, and personal portfolio.">
+<meta name="theme-color" content="#071b2b"><title>Home | David Olson</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head><body>
+
+<header class="site-header">
+  <div class="nav-inner">
+    <a class="brand" href="index.html">DO<span>.</span></a>
+    <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <ul class="main-links"><li><a class="active" href="index.html">Home</a></li><li><a class="" href="background.html">Background</a></li><li><a class="" href="statistics/index.html">Statistics</a></li><li><a class="" href="art/index.html">Art</a></li></ul>
+  </div>
+  <div class="subnav"><div class="subnav-inner">
+    <span class="subnav-label">Explore</span>
+    <ul class="subnav-links">
+      <li><a class="" href="statistics/index.html">Statistics projects ↗</a></li>
+      <li><a class="art-link" href="art/index.html">Art portfolio ↗</a></li>
+      <li><a href="background.html">Personal background ↗</a></li>
+    </ul>
+  </div></div>
+</header>
 <main>
-  <section class="hero" id="home">
-    <div>
-      <div class="eyebrow">Statistician · Curious by nature</div>
-      <h1>Turning data into <span class="highlight">clearer</span> decisions.</h1>
-      <div class="typing-line"><span id="typed">Finding patterns beneath the surface.</span><span class="cursor"></span></div>
-      <p class="intro">I’m David Olson, a statistician who enjoys exploring complex questions, building thoughtful models, and translating analysis into practical insight. I bring together statistics, code, and curiosity to make data useful.</p>
-      <div class="actions"><a class="button primary" href="#projects">Explore my work ↘</a><a class="button" href="mailto:hello@example.com">Get in touch ↗</a></div>
-    </div>
-    <aside class="profile-card" aria-label="Profile snapshot">
-      <div class="avatar">∿</div><div class="eyebrow">A little about my approach</div>
-      <div class="stat"><span>Focus</span><strong>Applied data science</strong></div>
-      <div class="stat"><span>Toolkit</span><strong>Python · R · SQL</strong></div>
-      <div class="stat"><span>Interests</span><strong>Modeling · Storytelling</strong></div>
-      <div class="stat"><span>Mindset</span><strong>Always learning</strong></div>
-    </aside>
-  </section>
-  <section class="content-section" id="projects">
-    <div class="section-heading"><div><div class="eyebrow">Selected work</div><h2>Projects</h2></div><p class="section-note">A few examples of turning raw information into something meaningful.</p></div>
-    <div class="project-grid">
-      <article class="project" id="project-1"><div class="number">01 — MACHINE LEARNING</div><h3>Predictive Analytics</h3><p>Using statistical learning to identify patterns and make useful predictions from real-world data.</p><div class="tags"><span class="tag">Python</span><span class="tag">Regression</span><span class="tag">Modeling</span></div></article>
-      <article class="project" id="project-2"><div class="number">02 — DATA STORYTELLING</div><h3>Data Visualization</h3><p>Building clear, intuitive visual explanations that help people explore trends and make decisions.</p><div class="tags"><span class="tag">R</span><span class="tag">ggplot2</span><span class="tag">Dashboards</span></div></article>
-      <article class="project" id="project-3"><div class="number">03 — STATISTICS</div><h3>Statistical Modeling</h3><p>Applying probability, inference, and regression to answer questions with care and context.</p><div class="tags"><span class="tag">Statistics</span><span class="tag">R</span><span class="tag">Analysis</span></div></article>
-    </div>
-  </section>
-  <section class="content-section" id="about">
-    <div class="section-heading"><div><div class="eyebrow">Beyond the numbers</div><h2>About me</h2></div></div>
-    <div class="about-layout"><p class="about-copy">I believe good data science is equal parts technical rigor and clear communication. I like starting with a thoughtful question, understanding the data behind it, and sharing results in a way that makes the next step obvious. This portfolio is a growing collection of work, experiments, and things I’m learning.</p>
-      <div class="skill-list"><span class="skill">Python</span><span class="skill">R</span><span class="skill">SQL</span><span class="skill">Data visualization</span><span class="skill">Regression</span><span class="skill">Machine learning</span><span class="skill">Statistical inference</span><span class="skill">Communication</span></div>
-    </div>
-  </section>
+<section class="hero" id="home">
+ <div>
+  <div class="eyebrow">David Olson · BYU Applied Statistics</div>
+  <h1>A place for <span class="accent">numbers</span>, ideas, and making things.</h1>
+  <p class="lead">I’m David, an Applied Statistics student at Brigham Young University. This site brings together three parts of my work and interests: statistics projects, marker artwork on paper, and the experiences and ideas that shape me.</p>
+  <div class="actions"><a class="button primary" href="statistics/index.html">Explore statistics ↗</a><a class="button art-button" href="art/index.html">View art portfolio ↗</a><a class="button" href="background.html">About me ↗</a></div>
+ </div>
+ <aside class="snapshot"><div class="initials">DO</div><div class="eyebrow">A quick snapshot</div>
+  <div class="snapshot-row"><span>Education</span><strong>B.S. Applied Statistics</strong></div>
+  <div class="snapshot-row"><span>University</span><strong>Brigham Young University</strong></div>
+  <div class="snapshot-row"><span>Expected graduation</span><strong>April 2029</strong></div>
+  <div class="snapshot-row"><span>Creative medium</span><strong>Markers on paper</strong></div>
+  <div class="snapshot-row"><span>Currently learning</span><strong>R · Statistical modeling</strong></div>
+ </aside>
+</section>
+<section class="section">
+ <div class="section-heading"><div><div class="eyebrow">Three parts of one portfolio</div><h2>Explore the site</h2></div><p class="note">Each area has its own page and can grow independently as you add projects, artwork, and experiences.</p></div>
+ <div class="grid">
+  <a class="card" href="background.html"><div class="card-number">01 — PERSONAL</div><h3>Background & other</h3><p>Education, experience, leadership, languages, interests, and a little more about who I am outside of class.</p><div class="tags"><span class="tag">About</span><span class="tag">Experience</span><span class="tag">Interests</span></div></a>
+  <a class="card" href="statistics/index.html"><div class="card-number">02 — ANALYTICAL</div><h3>Statistics portfolio</h3><p>Course projects, R analyses, statistical methods, visualizations, and independent explorations.</p><div class="tags"><span class="tag">R</span><span class="tag">Regression</span><span class="tag">Probability</span></div></a>
+  <a class="card art-card" href="art/index.html"><div class="card-number art">03 — CREATIVE</div><h3>Art portfolio</h3><p>A gallery for marker drawings on paper, with room for finished pieces, sketches, series, and works in progress.</p><div class="tags"><span class="tag art-tag">Markers</span><span class="tag art-tag">Paper</span><span class="tag art-tag">Gallery</span></div></a>
+ </div>
+</section>
+<section class="section">
+ <div class="section-heading"><div><div class="eyebrow">A note about this site</div><h2>Still growing</h2></div></div>
+ <p class="copy">This portfolio is a work in progress. I’m using it to document what I’m learning, share things I’ve made, and make it easier for people to get a sense of my interests and experience. Not everything needs to be a finished professional project to be worth sharing.</p>
+</section>
 </main>
-<footer><div class="footer-inner"><div><div class="eyebrow">Let's connect</div><div class="footer-copy">Have a question or an interesting problem? I’d love to hear from you.</div></div>
-  <div class="socials"><a href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LinkedIn ↗</a><a href="https://github.com/" target="_blank" rel="noreferrer">GitHub ↗</a><a href="mailto:hello@example.com">Email ↗</a></div>
+<footer id="contact"><div class="footer-inner">
+<div><div class="eyebrow">Let's connect</div><div class="footer-copy">david311olson@gmail.com · Provo, Utah</div></div>
+<div class="socials"><a href="https://github.com/" target="_blank" rel="noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LinkedIn ↗</a><a href="mailto:david311olson@gmail.com">Email ↗</a></div>
 </div></footer>
-<script>
-const menuButton=document.querySelector('.menu-toggle');
-const navLinks=document.querySelector('.nav-links');
-const projectsItem=document.querySelector('.projects-menu');
-const projectsTrigger=document.querySelector('.projects-trigger');
-menuButton.addEventListener('click',()=>{const open=navLinks.classList.toggle('show');menuButton.setAttribute('aria-expanded',String(open));});
-projectsTrigger.addEventListener('click',e=>{if(window.matchMedia('(max-width:760px)').matches){e.preventDefault();const open=projectsItem.classList.toggle('open');projectsTrigger.setAttribute('aria-expanded',String(open));}});
-document.querySelectorAll('.nav-links a,.dropdown a').forEach(link=>link.addEventListener('click',()=>{if(!link.classList.contains('projects-trigger')){navLinks.classList.remove('show');menuButton.setAttribute('aria-expanded','false');}}));
-const phrases=['Finding patterns beneath the surface.','Making complex data feel simple.','Connecting analysis to action.'];
-let phrase=0,index=0,deleting=false;
-const typed=document.getElementById('typed');
-function type(){const current=phrases[phrase];typed.textContent=current.slice(0,index);if(!deleting&&index<current.length){index++;setTimeout(type,48);}else if(!deleting){deleting=true;setTimeout(type,1500);}else if(index>0){index--;setTimeout(type,23);}else{deleting=false;phrase=(phrase+1)%phrases.length;setTimeout(type,300);}}
-if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)type();
-</script>
+<script src="assets/js/site.js"></script>
 </body></html>
