@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Project 6: All Trails Blog</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="P6AllTrails_files/libs/clipboard/clipboard.min.js"></script>
+<script src="P6AllTrails_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="P6AllTrails_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="P6AllTrails_files/libs/quarto-html/popper.min.js"></script>
+<script src="P6AllTrails_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="P6AllTrails_files/libs/quarto-html/anchor.min.js"></script>
+<link href="P6AllTrails_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="P6AllTrails_files/libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="P6AllTrails_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="P6AllTrails_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="P6AllTrails_files/libs/bootstrap/bootstrap-917079515d91bccb85b543faf8aa8bb6.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+
+
+</head>
+
+<body class="fullcontent quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Project 6: All Trails Blog</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><strong>1. The Hook &amp; The Big Picture (Introduction)</strong> Growing up I was amazed by the natural wonders of North Carolina where I grew up. I remember a specific pine tree that was wider than my arms could spread! But I also often got bored on the simple trails and boardwalks at these parks I went to. That begs the question, are all parks created equal?</p>
+<p>Realizing that each park is different, what makes one park the best several hours spent while others feel like a waste of your time? Dive in with me at how we can use data and statistics to see what makes the difference between these 5 star rated parks and the 1 and 2 star parks! Welooked at many trails in National Parks around the USA.</p>
+<p>We measured different features to find which one really makes the difference in peoples ratings for each park. We also found something suprising! Was the National park with the highest average score the best to visit? Is it for sure a winner? Or could a third or forth runner up be better? Is gambling for a better experience worth more risk of the park not living up to your expectations? Which predictor makes for the best trail? A waterfall, animals, views? Do different trail types change those effects too? I say yes! But how so?</p>
+<p>I also found that Fort Pickens National Park had the highest average ratings… but would I recomend a visit there? What was special about the Haleakala National Forrest and what would I reccomend bout it? Stick with me as we adventure together into what makes or breaks a national park experience!</p>
+<p><strong>2. Model Specification &amp; Interaction Analysis</strong></p>
+<p>First I received National Parks trails data and cleaned it up. I switched measurements to normal american feet and miles to help each of your better understand the data!</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">#load code packages:</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
+✔ dplyr     1.2.1     ✔ readr     2.2.0
+✔ forcats   1.0.1     ✔ stringr   1.6.0
+✔ ggplot2   4.0.3     ✔ tibble    3.3.1
+✔ lubridate 1.9.5     ✔ tidyr     1.3.2
+✔ purrr     1.2.2     
+── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
+✖ dplyr::filter() masks stats::filter()
+✖ dplyr::lag()    masks stats::lag()
+ℹ Use the conflicted package (&lt;http://conflicted.r-lib.org/&gt;) to force all conflicts to become errors</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(jsonlite)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>
+Attaching package: 'jsonlite'
+
+The following object is masked from 'package:purrr':
+
+    flatten</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(car) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Loading required package: carData
+
+Attaching package: 'car'
+
+The following object is masked from 'package:dplyr':
+
+    recode
+
+The following object is masked from 'package:purrr':
+
+    some</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(emmeans)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Welcome to emmeans.
+Caution: You lose important information if you filter this package's results.
+See '? untidy'</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(broom)</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(patchwork) </span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(knitr)</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="co">#load data </span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>all_trails <span class="ot">&lt;-</span> <span class="fu">fromJSON</span>(<span class="st">"all_trails.json"</span>)</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(all_trails)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>     trail_name       park_name        city_name    length_meters   
+ Length   :3313   Length   :3313   Length   :3313   Min.   :     0  
+ N.unique :3288   N.unique :  58   N.unique : 282   1st Qu.:  4506  
+ N.blank  :   0   N.blank  :   0   N.blank  :   0   Median : 10622  
+ Min.nchar:   7   Min.nchar:  18   Min.nchar:   3   Mean   : 17677  
+ Max.nchar: 101   Max.nchar:  42   Max.nchar:  30   3rd Qu.: 21404  
+                                                    Max.   :529795  
+ elevation_gain_meters difficulty_rating     route_type   average_rating 
+ Min.   :    0.0       Min.   :1.000     Length   :3313   Min.   :0.000  
+ 1st Qu.:  116.7       1st Qu.:1.000     N.unique :   3   1st Qu.:4.000  
+ Median :  360.0       Median :3.000     N.blank  :   0   Median :4.500  
+ Mean   :  641.8       Mean   :3.168     Min.nchar:   4   Mean   :4.173  
+ 3rd Qu.:  833.9       3rd Qu.:5.000     Max.nchar:  14   3rd Qu.:4.500  
+ Max.   :14029.9       Max.   :7.000                      Max.   :5.000  
+ number_of_reviews has_waterfall   has_wildlife    has_views      
+ Min.   :   0.00   Mode :logical   Mode :logical   Mode :logical  
+ 1st Qu.:   5.00   FALSE:2757      FALSE:1109      FALSE:339      
+ Median :  17.00   TRUE :556       TRUE :2204      TRUE :2974     
+ Mean   :  70.34                                                  
+ 3rd Qu.:  57.00                                                  
+ Max.   :3903.00                                                  </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co">#2.1</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="co">#change the untis from meters to miles/feet</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  all_trails <span class="ot">&lt;-</span> all_trails <span class="sc">%&gt;%</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">length_miles =</span> length_meters <span class="sc">*</span> <span class="fl">0.000621371</span>, </span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">elevation_gain_feet =</span> elevation_gain_meters <span class="sc">*</span> <span class="fl">3.28084</span>)</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a><span class="co">#change each qualitative factor into numerical levels for better analysis</span></span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>  all_trails <span class="ot">&lt;-</span> all_trails <span class="sc">%&gt;%</span> </span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(</span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">park_name =</span> <span class="fu">as.factor</span>(park_name),</span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">route_type =</span> <span class="fu">as.factor</span>(route_type),</span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">difficulty_rating =</span> <span class="fu">as.factor</span>(difficulty_rating),</span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">has_waterfall =</span> <span class="fu">as.factor</span>(has_waterfall),</span>
+<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">has_wildlife =</span> <span class="fu">as.factor</span>(has_wildlife),</span>
+<span id="cb11-17"><a href="#cb11-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">has_views =</span> <span class="fu">as.factor</span>(has_views)) </span>
+<span id="cb11-18"><a href="#cb11-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-19"><a href="#cb11-19" aria-hidden="true" tabindex="-1"></a><span class="co">#Drop all rows with NA data values</span></span>
+<span id="cb11-20"><a href="#cb11-20" aria-hidden="true" tabindex="-1"></a>  all_trails <span class="ot">&lt;-</span> all_trails <span class="sc">%&gt;%</span> </span>
+<span id="cb11-21"><a href="#cb11-21" aria-hidden="true" tabindex="-1"></a>    <span class="fu">drop_na</span>()</span>
+<span id="cb11-22"><a href="#cb11-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-23"><a href="#cb11-23" aria-hidden="true" tabindex="-1"></a><span class="co">#2.2 - 2.4</span></span>
+<span id="cb11-24"><a href="#cb11-24" aria-hidden="true" tabindex="-1"></a><span class="co">#Create linear model</span></span>
+<span id="cb11-25"><a href="#cb11-25" aria-hidden="true" tabindex="-1"></a>all_mod <span class="ot">&lt;-</span> <span class="fu">lm</span>(average_rating <span class="sc">~</span> park_name <span class="sc">+</span> length_miles <span class="sc">+</span> elevation_gain_feet <span class="sc">+</span> difficulty_rating <span class="sc">+</span> route_type <span class="sc">*</span> has_views <span class="sc">+</span> has_waterfall <span class="sc">+</span> has_wildlife, <span class="at">data =</span> all_trails)</span>
+<span id="cb11-26"><a href="#cb11-26" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(all_mod)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Call:
+lm(formula = average_rating ~ park_name + length_miles + elevation_gain_feet + 
+    difficulty_rating + route_type * has_views + has_waterfall + 
+    has_wildlife, data = all_trails)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-4.6299 -0.1563  0.1568  0.4578  2.7386 
+
+Coefficients:
+                                                      Estimate Std. Error
+(Intercept)                                          4.240e+00  1.115e-01
+park_nameArches National Park                       -1.302e-02  1.510e-01
+park_nameBadlands National Park                     -6.892e-02  2.995e-01
+park_nameBig Bend National Park                     -4.373e-01  1.312e-01
+park_nameBiscayne National Park                     -5.771e-01  4.664e-01
+park_nameBlack Canyon of the Gunnison National Park -6.335e-02  2.014e-01
+park_nameBryce Canyon National Park                 -1.568e-01  1.794e-01
+park_nameCanyonlands National Park                  -1.267e-01  1.275e-01
+park_nameCapitol Reef National Park                  1.571e-01  1.592e-01
+park_nameCarlsbad Caverns National Park             -2.446e-01  3.334e-01
+park_nameChannel Islands National Park              -2.145e-01  2.079e-01
+park_nameClayton Co International Park              -2.724e-01  9.234e-01
+park_nameCongaree National Park                     -3.258e-01  3.343e-01
+park_nameCrater Lake National Park                  -1.331e-01  2.085e-01
+park_nameCuyahoga Valley National Park              -1.053e-01  1.486e-01
+park_nameDeath Valley National Park                 -5.307e-01  1.261e-01
+park_nameDenali National Park                       -2.510e-01  2.174e-01
+park_nameDry Tortugas National Park                  1.245e-01  9.233e-01
+park_nameEverglades National Park                   -8.028e-01  2.028e-01
+park_nameFort Hunt National Park                    -8.470e-01  5.396e-01
+park_nameFort Pickens National Park                  3.538e-01  6.558e-01
+park_nameGateway Arch National Park                 -1.523e-01  6.604e-01
+park_nameGlacier Bay National Park                  -4.459e-01  4.188e-01
+park_nameGlacier National Park                      -5.968e-02  1.081e-01
+park_nameGrand Canyon National Park                  7.603e-02  1.188e-01
+park_nameGrand Teton National Park                  -5.767e-02  1.152e-01
+park_nameGreat Basin National Park                   8.750e-02  2.085e-01
+park_nameGreat Sand Dunes National Park             -1.145e-01  2.556e-01
+park_nameGreat Smoky Mountains National Park        -2.206e-01  8.920e-02
+park_nameGuadalupe Mountains National Park           1.779e-02  2.011e-01
+park_nameHaleakala National Park                     1.905e-01  2.562e-01
+park_nameHawaii Volcanoes National Park             -8.168e-02  1.718e-01
+park_nameHot Springs National Park                  -3.456e-01  2.404e-01
+park_nameIndiana Dunes National Park                -2.884e-01  2.414e-01
+park_nameIsle Royale National Park                  -1.946e+00  4.703e-01
+park_nameJoshua Tree National Park                  -4.291e-01  1.129e-01
+park_nameKatmai National Park                       -1.885e-01  6.550e-01
+park_nameKenai Fjords National Park                  2.819e-01  6.553e-01
+park_nameLassen Volcanic National Park              -6.507e-02  1.389e-01
+park_nameMammoth Cave National Park                 -3.847e-01  1.895e-01
+park_nameMesa Verde National Park                   -1.224e-01  2.341e-01
+park_nameMount Rainier National Park                 7.712e-02  1.081e-01
+park_nameNorth Cascades National Park                1.938e-02  2.194e-01
+park_nameOlympic National Park                       1.475e-02  1.015e-01
+park_namePetrified Forest National Park             -1.090e-01  2.483e-01
+park_namePinnacles National Park                     6.467e-02  1.902e-01
+park_nameRedwood National Park                      -2.976e-01  2.085e-01
+park_nameRocky Mountain National Park                2.828e-02  9.581e-02
+park_nameSaguaro National Park                      -2.438e-01  1.381e-01
+park_nameSequoia and Kings Canyon National Park     -8.846e-02  1.057e-01
+park_nameShenandoah National Park                   -2.386e-01  9.781e-02
+park_nameTheodore Roosevelt National Park           -2.930e-02  2.046e-01
+park_nameVoyageurs National Park                    -3.935e-01  3.555e-01
+park_nameWind Cave National Park                    -1.052e-01  2.998e-01
+park_nameWolf Trap National Park                     2.745e-01  9.268e-01
+park_nameYellowstone National Park                  -3.458e-01  9.375e-02
+park_nameYosemite National Park                     -2.923e-01  9.377e-02
+park_nameZion National Park                         -9.823e-02  1.186e-01
+length_miles                                        -7.510e-03  1.880e-03
+elevation_gain_feet                                 -5.099e-06  1.126e-05
+difficulty_rating3                                   3.078e-02  4.141e-02
+difficulty_rating5                                   1.480e-01  5.327e-02
+difficulty_rating7                                   2.622e-01  8.614e-02
+route_typeout and back                              -2.525e-01  1.073e-01
+route_typepoint to point                             3.964e-01  2.361e-01
+has_viewsTRUE                                        1.454e-02  8.900e-02
+has_waterfallTRUE                                    2.092e-01  4.550e-02
+has_wildlifeTRUE                                     1.250e-01  3.644e-02
+route_typeout and back:has_viewsTRUE                 2.162e-01  1.135e-01
+route_typepoint to point:has_viewsTRUE              -2.245e-01  2.427e-01
+                                                    t value Pr(&gt;|t|)    
+(Intercept)                                          38.026  &lt; 2e-16 ***
+park_nameArches National Park                        -0.086 0.931279    
+park_nameBadlands National Park                      -0.230 0.818002    
+park_nameBig Bend National Park                      -3.332 0.000871 ***
+park_nameBiscayne National Park                      -1.238 0.215990    
+park_nameBlack Canyon of the Gunnison National Park  -0.314 0.753168    
+park_nameBryce Canyon National Park                  -0.874 0.382316    
+park_nameCanyonlands National Park                   -0.994 0.320540    
+park_nameCapitol Reef National Park                   0.987 0.323665    
+park_nameCarlsbad Caverns National Park              -0.734 0.463275    
+park_nameChannel Islands National Park               -1.032 0.302369    
+park_nameClayton Co International Park               -0.295 0.767991    
+park_nameCongaree National Park                      -0.974 0.329922    
+park_nameCrater Lake National Park                   -0.638 0.523209    
+park_nameCuyahoga Valley National Park               -0.708 0.478840    
+park_nameDeath Valley National Park                  -4.209 2.63e-05 ***
+park_nameDenali National Park                        -1.155 0.248348    
+park_nameDry Tortugas National Park                   0.135 0.892755    
+park_nameEverglades National Park                    -3.959 7.68e-05 ***
+park_nameFort Hunt National Park                     -1.570 0.116600    
+park_nameFort Pickens National Park                   0.539 0.589588    
+park_nameGateway Arch National Park                  -0.231 0.817632    
+park_nameGlacier Bay National Park                   -1.065 0.287131    
+park_nameGlacier National Park                       -0.552 0.581010    
+park_nameGrand Canyon National Park                   0.640 0.522265    
+park_nameGrand Teton National Park                   -0.500 0.616782    
+park_nameGreat Basin National Park                    0.420 0.674789    
+park_nameGreat Sand Dunes National Park              -0.448 0.654229    
+park_nameGreat Smoky Mountains National Park         -2.473 0.013451 *  
+park_nameGuadalupe Mountains National Park            0.088 0.929517    
+park_nameHaleakala National Park                      0.744 0.457217    
+park_nameHawaii Volcanoes National Park              -0.476 0.634456    
+park_nameHot Springs National Park                   -1.437 0.150677    
+park_nameIndiana Dunes National Park                 -1.195 0.232266    
+park_nameIsle Royale National Park                   -4.137 3.61e-05 ***
+park_nameJoshua Tree National Park                   -3.800 0.000147 ***
+park_nameKatmai National Park                        -0.288 0.773589    
+park_nameKenai Fjords National Park                   0.430 0.667056    
+park_nameLassen Volcanic National Park               -0.468 0.639551    
+park_nameMammoth Cave National Park                  -2.029 0.042494 *  
+park_nameMesa Verde National Park                    -0.523 0.601036    
+park_nameMount Rainier National Park                  0.713 0.475688    
+park_nameNorth Cascades National Park                 0.088 0.929589    
+park_nameOlympic National Park                        0.145 0.884478    
+park_namePetrified Forest National Park              -0.439 0.660631    
+park_namePinnacles National Park                      0.340 0.733859    
+park_nameRedwood National Park                       -1.427 0.153600    
+park_nameRocky Mountain National Park                 0.295 0.767909    
+park_nameSaguaro National Park                       -1.765 0.077581 .  
+park_nameSequoia and Kings Canyon National Park      -0.837 0.402878    
+park_nameShenandoah National Park                    -2.440 0.014757 *  
+park_nameTheodore Roosevelt National Park            -0.143 0.886169    
+park_nameVoyageurs National Park                     -1.107 0.268327    
+park_nameWind Cave National Park                     -0.351 0.725592    
+park_nameWolf Trap National Park                      0.296 0.767105    
+park_nameYellowstone National Park                   -3.688 0.000229 ***
+park_nameYosemite National Park                      -3.117 0.001840 ** 
+park_nameZion National Park                          -0.828 0.407686    
+length_miles                                         -3.995 6.61e-05 ***
+elevation_gain_feet                                  -0.453 0.650769    
+difficulty_rating3                                    0.743 0.457313    
+difficulty_rating5                                    2.779 0.005487 ** 
+difficulty_rating7                                    3.044 0.002350 ** 
+route_typeout and back                               -2.353 0.018688 *  
+route_typepoint to point                              1.679 0.093334 .  
+has_viewsTRUE                                         0.163 0.870220    
+has_waterfallTRUE                                     4.598 4.43e-06 ***
+has_wildlifeTRUE                                      3.430 0.000610 ***
+route_typeout and back:has_viewsTRUE                  1.905 0.056874 .  
+route_typepoint to point:has_viewsTRUE               -0.925 0.354934    
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 0.9201 on 3243 degrees of freedom
+Multiple R-squared:  0.07582,   Adjusted R-squared:  0.05615 
+F-statistic: 3.856 on 69 and 3243 DF,  p-value: &lt; 2.2e-16</code></pre>
+</div>
+</div>
+<p>Looking at these trails, some of our data would be important, some of it not so much. Here are the variables we used for our analysis and briefly why we did: -park name - Maybe one park has better trails overall than another. Does each park affect the popularity? -length in miles - Maybe a shorter trail is more enjoyable, or maybe longer attracts more nature loving people? Does the length affect popularity? -elevation gain feet - Maybe trails that gain more elevation are harder and have a lower score, or maybe they lead to better views? Does the elevation gain affect popularity? -difficulty rating - Maybe a harder trail is looked down upon, or maybe it is more loved for the difficulty. Does difficulty impact popularity? -route type - Maybe people want the whole trail to be unique and don’t want to see the same things they already saw, or maybe it was so good they wanted to see it twice. Does the type of route affect popularity? -has waterfall - Trails with a waterfall always rank better, right? Does having a waterfall affect the popularity? -has wildlife - Who doesn’t like a cute baby animal… or is the big grizzly bear a little scary?!?! Does having wildlife affect popularity? -Could having views affect the popularity of route type? I know I would perfer to pass a view twice than to not repeat but not get any views. Lets test that connection!</p>
+<pre><code>What do you think about these traits, would they affect how much you like a trail? I know they would for me!</code></pre>
+<p><strong>3. Decoding the Model!</strong> Now lets compare the difference in different factors and how they influence ratings. Here we find the mean of many of the factors, and then compare that with the differences with and without those factors, to see if we see signicance and how much change on average that factor will make to the ratings given to each trail.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co">#3.1</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="co">#Perform anova test for type 2</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="fu">Anova</span>(all_mod, <span class="at">type =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Anova Table (Type II tests)
+
+Response: average_rating
+                      Sum Sq   Df F value    Pr(&gt;F)    
+park_name             109.11   57  2.2613 2.629e-07 ***
+length_miles           13.51    1 15.9599 6.614e-05 ***
+elevation_gain_feet     0.17    1  0.2050 0.6507692    
+difficulty_rating      11.32    3  4.4587 0.0039367 ** 
+route_type             13.39    2  7.9110 0.0003738 ***
+has_views               4.08    1  4.8248 0.0281241 *  
+has_waterfall          17.90    1 21.1414 4.429e-06 ***
+has_wildlife            9.96    1 11.7682 0.0006101 ***
+route_type:has_views    5.05    2  2.9831 0.0507757 .  
+Residuals            2745.26 3243                      
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Compare routes</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>routes_mean <span class="ot">&lt;-</span> <span class="fu">emmeans</span>(all_mod, <span class="sc">~</span> route_type)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>NOTE: Results may be misleading due to involvement in interactions</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>routes_mean</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> route_type     emmean     SE   df lower.CL upper.CL
+ loop             4.25 0.0639 3243     4.12     4.37
+ out and back     4.10 0.0599 3243     3.99     4.22
+ point to point   4.53 0.1240 3243     4.29     4.78
+
+Results are averaged over the levels of: park_name, difficulty_rating, has_views, has_waterfall, has_wildlife 
+Confidence level used: 0.95 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>comp_route <span class="ot">&lt;-</span> <span class="fu">emmeans</span>(all_mod, pairwise <span class="sc">~</span> route_type, <span class="at">adjust =</span> <span class="st">"tukey"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>NOTE: Results may be misleading due to involvement in interactions</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>comp_route<span class="sc">$</span>contrasts</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> contrast                      estimate     SE   df t.ratio p.value
+ loop - out and back              0.144 0.0574 3243   2.516  0.0319
+ loop - point to point           -0.284 0.1240 3243  -2.297  0.0563
+ out and back - point to point   -0.428 0.1210 3243  -3.548  0.0011
+
+Results are averaged over the levels of: park_name, difficulty_rating, has_views, has_waterfall, has_wildlife 
+P value adjustment: tukey method for comparing a family of 3 estimates </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="co">#3.5</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a><span class="co">#Compare Waterfalls</span></span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>waterfall_mean <span class="ot">&lt;-</span> <span class="fu">emmeans</span>(all_mod, <span class="sc">~</span> has_waterfall)</span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>waterfall_mean</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> has_waterfall emmean     SE   df lower.CL upper.CL
+ FALSE           4.19 0.0609 3243     4.07     4.31
+ TRUE            4.40 0.0730 3243     4.26     4.54
+
+Results are averaged over the levels of: park_name, difficulty_rating, route_type, has_views, has_wildlife 
+Confidence level used: 0.95 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>comp_waterfall <span class="ot">&lt;-</span> <span class="fu">emmeans</span>(all_mod, pairwise <span class="sc">~</span> has_waterfall, <span class="at">adjust =</span> <span class="st">"tukey"</span>)</span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>comp_waterfall<span class="sc">$</span>contrasts</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> contrast     estimate     SE   df t.ratio p.value
+ FALSE - TRUE   -0.209 0.0455 3243  -4.598 &lt;0.0001
+
+Results are averaged over the levels of: park_name, difficulty_rating, route_type, has_views, has_wildlife </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Compare wildlife</span></span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>wildlife_mean <span class="ot">&lt;-</span> <span class="fu">emmeans</span>(all_mod, <span class="sc">~</span>has_wildlife)</span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>wildlife_mean</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> has_wildlife emmean     SE   df lower.CL upper.CL
+ FALSE          4.23 0.0668 3243     4.10     4.36
+ TRUE           4.36 0.0649 3243     4.23     4.49
+
+Results are averaged over the levels of: park_name, difficulty_rating, route_type, has_views, has_waterfall 
+Confidence level used: 0.95 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>comp_wildlife <span class="ot">&lt;-</span> <span class="fu">emmeans</span>(all_mod, pairwise <span class="sc">~</span> has_wildlife, <span class="at">adjust =</span> <span class="st">"tukey"</span>)</span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>comp_wildlife<span class="sc">$</span>contrasts</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> contrast     estimate     SE   df t.ratio p.value
+ FALSE - TRUE   -0.125 0.0364 3243  -3.430  0.0006
+
+Results are averaged over the levels of: park_name, difficulty_rating, route_type, has_views, has_waterfall </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Compare views versus route type</span></span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>views_mean <span class="ot">&lt;-</span> <span class="fu">emmeans</span>(all_mod, <span class="sc">~</span> (has_views <span class="sc">|</span> route_type))</span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>views_mean</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>route_type = loop:
+ has_views emmean     SE   df lower.CL upper.CL
+ FALSE       4.24 0.0943 3243     4.06     4.43
+ TRUE        4.26 0.0569 3243     4.14     4.37
+
+route_type = out and back:
+ has_views emmean     SE   df lower.CL upper.CL
+ FALSE       3.99 0.0829 3243     3.83     4.15
+ TRUE        4.22 0.0547 3243     4.11     4.33
+
+route_type = point to point:
+ has_views emmean     SE   df lower.CL upper.CL
+ FALSE       4.64 0.2250 3243     4.20     5.08
+ TRUE        4.43 0.0760 3243     4.28     4.58
+
+Results are averaged over the levels of: park_name, difficulty_rating, has_waterfall, has_wildlife 
+Confidence level used: 0.95 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>comp_views <span class="ot">&lt;-</span> <span class="fu">emmeans</span>(all_mod, pairwise <span class="sc">~</span> (has_views <span class="sc">|</span> route_type), <span class="at">adjust =</span> <span class="st">"tukey"</span>)</span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>comp_views<span class="sc">$</span>contrasts</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>route_type = loop:
+ contrast     estimate     SE   df t.ratio p.value
+ FALSE - TRUE  -0.0145 0.0890 3243  -0.163  0.8702
+
+route_type = out and back:
+ contrast     estimate     SE   df t.ratio p.value
+ FALSE - TRUE  -0.2308 0.0734 3243  -3.144  0.0017
+
+route_type = point to point:
+ contrast     estimate     SE   df t.ratio p.value
+ FALSE - TRUE   0.2100 0.2260 3243   0.930  0.3523
+
+Results are averaged over the levels of: park_name, difficulty_rating, has_waterfall, has_wildlife </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Graph of the 3 route types</span></span>
+<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a><span class="fu">emmip</span>(all_mod, route_type <span class="sc">~</span> has_views) <span class="sc">+</span></span>
+<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb36-4"><a href="#cb36-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Affect on Rating With View Vs Without"</span>,</span>
+<span id="cb36-5"><a href="#cb36-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Has a View"</span>,</span>
+<span id="cb36-6"><a href="#cb36-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Average Rating"</span></span>
+<span id="cb36-7"><a href="#cb36-7" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span> <span class="fu">theme_classic</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="P6AllTrails_files/figure-html/unnamed-chunk-2-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>3.1 In testing if the connection between route type and if there are views, we used a 95% confidence level and we find that there because our test result is greater than the 5% we are looking for, it is .05077 (5.077%) so just a tiny bit over the mark. That means we would say there isn’t enough evidence to say that there is a relationship between the two.</p>
+<p>3.2 - 3.4 Do you think people perfer trails that make a loop or where you have to come back the way you started? We found that after we accounted for the other variables, the point to point trails had the highest average rating, followed by loop trails and then out and back. We use pairwise comparisons using the tukey method to see how they compared one to the other. Using a 95% confidence level, we found that the connection between loop * out and back was statistically significant. We also found that the connection or relatioship between out and back trails * point to point was also statistcally signifcant using a 95% confidence level. That tells us that hikers on average like out and back trails the least and point to point trails the most. The loop * out and back comparison showed a clear statistical significance, though it did seem to have a smaller difference estimate versus the other two comparisons.</p>
+<p>Following that comparison we want to check if having a waterfall, having wildlife, and having views affect popularity. We will use the same method of cmparing means and then using a tukey comparison to see if there is a differnce in the popularity rating with or without those things.</p>
+<p>3.5.1 Holding all other features constant, having a waterfall appears to boost a trails ratings by about .21 on average which is actually a sizeable chunk. We see that using a 95% confidence level, we see less than.1% which is much less than the 5% or less we are looking for. That means that there clearly is a difference in ratings of waterfalls versus no waterfalls. This suggests that people perfer trails with waterfalls to those without.</p>
+<p>3.5.2 Holding all other variables constant, having wildlife appears to boost trail popularity by about .125 points. We see that using a 95% confidence level this is statitistically significant, so we reject the idea that it doesn’t make a difference. That appears to show that people much perfer a trail with wildlife to one without it. The points increase is less, however, than our increase for having a waterfall vs not. So we could guess a waterfall is probably more important to people than seeing wildlife when rating the popularity.</p>
+<p>3.5.3 Holding all variables constant except having views or not, and comparing that along the three types of routes, we see some interesting results. Loop trails have almost no difference whether they have views or not, changing by only .0145 points. It is not significant at all. The only one that was statistically signifcant was out and back, where having views increased average score by .23 points. That still isn’t much, but it was statistically significant at a .0017 compared to our 5% test value. Much smaller. For point to point trails, having views actually appears to decrease the average score. The main take away: out and back trails are more popular with views than without.</p>
+<p>3.6 Comparing all 3 of those sets of variables, we find interesting results. The result that appeared to have the most affect on popularity was actually the views with route type of out and back. That’s interesting because we found that the other route types were not actually significant, suggesting that route type overall with views maybe isn’t the most telling about change in popularity, unless its that specific type of route. Overall, the waterfall vs no waterfall was significant and having just the one comparison (yes or no waterfalls) that makes it significant on average no matter the route. I would say of the three landmarks, the most important one overall to hikers would be if there is a waterfall or not.</p>
+<p><strong>4. Leveling the Playing Field: Adjusted Park Leaderboards</strong></p>
+<p>Lets compare the park scores overall! To best compare the parks, we want to bring everything to a baseline so that the parks can be compared on equal footing! Here we will equalize the factors and then compare the score on a graph so we can see highest scores down.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="co">#4.1 </span></span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>total_means <span class="ot">&lt;-</span> <span class="fu">emmeans</span>(all_mod, <span class="sc">~</span>park_name)</span>
+<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a>total_means</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> park_name                                  emmean     SE   df lower.CL
+ Acadia National Park                         4.48 0.0854 3243     4.31
+ Arches National Park                         4.46 0.1420 3243     4.19
+ Badlands National Park                       4.41 0.2950 3243     3.83
+ Big Bend National Park                       4.04 0.1200 3243     3.80
+ Biscayne National Park                       3.90 0.4640 3243     2.99
+ Black Canyon of the Gunnison National Park   4.41 0.1950 3243     4.03
+ Bryce Canyon National Park                   4.32 0.1730 3243     3.98
+ Canyonlands National Park                    4.35 0.1170 3243     4.12
+ Capitol Reef National Park                   4.63 0.1510 3243     4.34
+ Carlsbad Caverns National Park               4.23 0.3300 3243     3.59
+ Channel Islands National Park                4.26 0.2030 3243     3.87
+ Clayton Co International Park                4.21 0.9220 3243     2.40
+ Congaree National Park                       4.15 0.3300 3243     3.51
+ Crater Lake National Park                    4.34 0.2030 3243     3.95
+ Cuyahoga Valley National Park                4.37 0.1390 3243     4.10
+ Death Valley National Park                   3.95 0.1140 3243     3.72
+ Denali National Park                         4.23 0.2120 3243     3.81
+ Dry Tortugas National Park                   4.60 0.9220 3243     2.79
+ Everglades National Park                     3.67 0.1950 3243     3.29
+ Fort Hunt National Park                      3.63 0.5360 3243     2.58
+ Fort Pickens National Park                   4.83 0.6530 3243     3.55
+ Gateway Arch National Park                   4.33 0.6570 3243     3.04
+ Glacier Bay National Park                    4.03 0.4150 3243     3.22
+ Glacier National Park                        4.42 0.0912 3243     4.24
+ Grand Canyon National Park                   4.55 0.1040 3243     4.35
+ Grand Teton National Park                    4.42 0.1010 3243     4.22
+ Great Basin National Park                    4.57 0.2030 3243     4.17
+ Great Sand Dunes National Park               4.36 0.2500 3243     3.87
+ Great Smoky Mountains National Park          4.26 0.0683 3243     4.12
+ Guadalupe Mountains National Park            4.50 0.1940 3243     4.12
+ Haleakala National Park                      4.67 0.2500 3243     4.18
+ Hawaii Volcanoes National Park               4.40 0.1630 3243     4.08
+ Hot Springs National Park                    4.13 0.2350 3243     3.67
+ Indiana Dunes National Park                  4.19 0.2350 3243     3.73
+ Isle Royale National Park                    2.53 0.4630 3243     1.62
+ Joshua Tree National Park                    4.05 0.1010 3243     3.85
+ Katmai National Park                         4.29 0.6530 3243     3.01
+ Kenai Fjords National Park                   4.76 0.6530 3243     3.48
+ Lassen Volcanic National Park                4.41 0.1290 3243     4.16
+ Mammoth Cave National Park                   4.09 0.1810 3243     3.74
+ Mesa Verde National Park                     4.36 0.2300 3243     3.91
+ Mount Rainier National Park                  4.55 0.0917 3243     4.38
+ North Cascades National Park                 4.50 0.2120 3243     4.08
+ Olympic National Park                        4.49 0.0856 3243     4.32
+ Petrified Forest National Park               4.37 0.2440 3243     3.89
+ Pinnacles National Park                      4.54 0.1830 3243     4.18
+ Redwood National Park                        4.18 0.2030 3243     3.78
+ Rocky Mountain National Park                 4.51 0.0780 3243     4.35
+ Saguaro National Park                        4.23 0.1280 3243     3.98
+ Sequoia and Kings Canyon National Park       4.39 0.0900 3243     4.21
+ Shenandoah National Park                     4.24 0.0804 3243     4.08
+ Theodore Roosevelt National Park             4.45 0.1990 3243     4.06
+ Voyageurs National Park                      4.08 0.3530 3243     3.39
+ Wind Cave National Park                      4.37 0.2950 3243     3.79
+ Wolf Trap National Park                      4.75 0.9240 3243     2.94
+ Yellowstone National Park                    4.13 0.0764 3243     3.98
+ Yosemite National Park                       4.19 0.0741 3243     4.04
+ Zion National Park                           4.38 0.1050 3243     4.17
+ upper.CL
+     4.65
+     4.74
+     4.99
+     4.28
+     4.81
+     4.80
+     4.66
+     4.58
+     4.93
+     4.88
+     4.66
+     6.01
+     4.80
+     4.74
+     4.64
+     4.17
+     4.64
+     6.41
+     4.06
+     4.68
+     6.11
+     5.61
+     4.85
+     4.60
+     4.76
+     4.62
+     4.96
+     4.85
+     4.39
+     4.88
+     5.16
+     4.71
+     4.59
+     4.65
+     3.44
+     4.25
+     5.57
+     6.04
+     4.66
+     4.45
+     4.81
+     4.73
+     4.91
+     4.66
+     4.85
+     4.90
+     4.58
+     4.66
+     4.48
+     4.57
+     4.40
+     4.84
+     4.78
+     4.95
+     6.56
+     4.28
+     4.33
+     4.59
+
+Results are averaged over the levels of: difficulty_rating, route_type, has_views, has_waterfall, has_wildlife 
+Confidence level used: 0.95 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="co">#4.2</span></span>
+<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a>ranking <span class="ot">&lt;-</span> total_means <span class="sc">%&gt;%</span> </span>
+<span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">as.data.frame</span>() <span class="sc">%&gt;%</span> </span>
+<span id="cb39-4"><a href="#cb39-4" aria-hidden="true" tabindex="-1"></a><span class="fu">arrange</span>(<span class="fu">desc</span>(emmean))</span>
+<span id="cb39-5"><a href="#cb39-5" aria-hidden="true" tabindex="-1"></a>ranking</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> park_name                                    emmean        SE   df lower.CL
+ Fort Pickens National Park                 4.831518 0.6534215 3243 3.550358
+ Kenai Fjords National Park                 4.759671 0.6528740 3243 3.479583
+ Wolf Trap National Park                    4.752242 0.9241601 3243 2.940245
+ Haleakala National Park                    4.668252 0.2503147 3243 4.177461
+ Capitol Reef National Park                 4.634861 0.1510875 3243 4.338624
+ Dry Tortugas National Park                 4.602219 0.9223287 3243 2.793813
+ Great Basin National Park                  4.565231 0.2027339 3243 4.167731
+ Mount Rainier National Park                4.554850 0.0917152 3243 4.375025
+ Grand Canyon National Park                 4.553765 0.1037727 3243 4.350298
+ Pinnacles National Park                    4.542408 0.1834229 3243 4.182772
+ Rocky Mountain National Park               4.506010 0.0779574 3243 4.353160
+ North Cascades National Park               4.497118 0.2124952 3243 4.080480
+ Guadalupe Mountains National Park          4.495523 0.1940148 3243 4.115119
+ Olympic National Park                      4.492479 0.0855640 3243 4.324714
+ Acadia National Park                       4.477734 0.0853764 3243 4.310337
+ Arches National Park                       4.464711 0.1419512 3243 4.186387
+ Theodore Roosevelt National Park           4.448437 0.1988224 3243 4.058607
+ Grand Teton National Park                  4.420066 0.1008911 3243 4.222249
+ Glacier National Park                      4.418050 0.0912317 3243 4.239172
+ Black Canyon of the Gunnison National Park 4.414384 0.1949731 3243 4.032101
+ Lassen Volcanic National Park              4.412666 0.1286467 3243 4.160429
+ Badlands National Park                     4.408809 0.2950129 3243 3.830378
+ Hawaii Volcanoes National Park             4.396052 0.1626230 3243 4.077197
+ Sequoia and Kings Canyon National Park     4.389272 0.0899760 3243 4.212856
+ Zion National Park                         4.379505 0.1054991 3243 4.172654
+ Wind Cave National Park                    4.372490 0.2953180 3243 3.793461
+ Cuyahoga Valley National Park              4.372464 0.1386698 3243 4.100574
+ Petrified Forest National Park             4.368698 0.2435681 3243 3.891135
+ Great Sand Dunes National Park             4.363235 0.2504218 3243 3.872234
+ Mesa Verde National Park                   4.355322 0.2296037 3243 3.905139
+ Canyonlands National Park                  4.351054 0.1171306 3243 4.121396
+ Crater Lake National Park                  4.344640 0.2028065 3243 3.946998
+ Gateway Arch National Park                 4.325447 0.6566102 3243 3.038034
+ Bryce Canyon National Park                 4.320962 0.1728404 3243 3.982074
+ Katmai National Park                       4.289276 0.6527836 3243 3.009366
+ Channel Islands National Park              4.263229 0.2028890 3243 3.865426
+ Great Smoky Mountains National Park        4.257151 0.0682956 3243 4.123244
+ Shenandoah National Park                   4.239122 0.0804460 3243 4.081392
+ Saguaro National Park                      4.233958 0.1276449 3243 3.983685
+ Carlsbad Caverns National Park             4.233143 0.3297935 3243 3.586518
+ Denali National Park                       4.226717 0.2118045 3243 3.811433
+ Clayton Co International Park              4.205295 0.9222855 3243 2.396974
+ Indiana Dunes National Park                4.189377 0.2352682 3243 3.728088
+ Yosemite National Park                     4.185413 0.0741107 3243 4.040104
+ Redwood National Park                      4.180116 0.2025277 3243 3.783021
+ Congaree National Park                     4.151967 0.3298979 3243 3.505138
+ Hot Springs National Park                  4.132108 0.2347272 3243 3.671880
+ Yellowstone National Park                  4.131951 0.0764157 3243 3.982123
+ Mammoth Cave National Park                 4.093068 0.1806379 3243 3.738892
+ Voyageurs National Park                    4.084198 0.3525538 3243 3.392947
+ Joshua Tree National Park                  4.048589 0.1010898 3243 3.850382
+ Big Bend National Park                     4.040442 0.1203865 3243 3.804401
+ Glacier Bay National Park                  4.031858 0.4151339 3243 3.217907
+ Death Valley National Park                 3.947017 0.1139988 3243 3.723500
+ Biscayne National Park                     3.900623 0.4640721 3243 2.990719
+ Everglades National Park                   3.674905 0.1952687 3243 3.292043
+ Fort Hunt National Park                    3.630760 0.5356421 3243 2.580529
+ Isle Royale National Park                  2.531951 0.4627573 3243 1.624624
+ upper.CL
+ 6.112679
+ 6.039758
+ 6.564239
+ 5.159043
+ 4.931097
+ 6.410625
+ 4.962730
+ 4.734676
+ 4.757232
+ 4.902045
+ 4.658861
+ 4.913757
+ 4.875927
+ 4.660244
+ 4.645131
+ 4.743034
+ 4.838267
+ 4.617882
+ 4.596928
+ 4.796667
+ 4.664903
+ 4.987240
+ 4.714906
+ 4.565688
+ 4.586357
+ 4.951519
+ 4.644353
+ 4.846261
+ 4.854236
+ 4.805504
+ 4.580711
+ 4.742281
+ 5.612860
+ 4.659849
+ 5.569186
+ 4.661033
+ 4.391058
+ 4.396852
+ 4.484231
+ 4.879768
+ 4.642001
+ 6.013616
+ 4.650666
+ 4.330721
+ 4.577211
+ 4.798797
+ 4.592337
+ 4.281779
+ 4.447244
+ 4.775449
+ 4.246795
+ 4.276483
+ 4.845809
+ 4.170534
+ 4.810527
+ 4.057768
+ 4.680991
+ 3.439277
+
+Results are averaged over the levels of: difficulty_rating, route_type, has_views, has_waterfall, has_wildlife 
+Confidence level used: 0.95 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="co">#4.3</span></span>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a>ranking <span class="sc">%&gt;%</span> </span>
+<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">reorder</span>(park_name, emmean), <span class="at">y =</span> emmean)) <span class="sc">+</span> </span>
+<span id="cb41-4"><a href="#cb41-4" aria-hidden="true" tabindex="-1"></a><span class="fu">geom_col</span>(<span class="at">fill =</span> <span class="st">"lightgreen"</span>) <span class="sc">+</span></span>
+<span id="cb41-5"><a href="#cb41-5" aria-hidden="true" tabindex="-1"></a><span class="fu">coord_flip</span>()<span class="sc">+</span></span>
+<span id="cb41-6"><a href="#cb41-6" aria-hidden="true" tabindex="-1"></a><span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Average Trail Rating By National Park"</span> , <span class="at">y =</span> <span class="st">"National Park"</span>, </span>
+<span id="cb41-7"><a href="#cb41-7" aria-hidden="true" tabindex="-1"></a><span class="at">x =</span> <span class="st">"Average Rating"</span>) <span class="sc">+</span> <span class="fu">theme_dark</span>() </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="P6AllTrails_files/figure-html/unnamed-chunk-3-1.png" class="img-fluid figure-img" width="960"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Lets look at the highest to lowest ranked parks! As we can see, Fort Pickens National Park appears to have the highest rating with an 4.83 average. We have to be careful with that, because the standard error is very high. That tells us that the average we got has a decent chance of actually being different. As we look down, I actually think the forth option might be better! It has a lot less error, less than half of the error in the first three highest average ratings. I think to most acurately choose the gold standard, Haleakala National Forrest has a very high average with much less varaibility. That means you are going to see less people just happen to have a bad expereince there and give low ratings. With a 95% cofidence, we are 95% confident that the average rating is between 4.177 and 5.15 (which would have to be 5 as the max). When we look at the top three parks they have a much great interval of confidence, and could get much lower ratings. That means we believe you are most likely to go to Haleakala National Forrest, have a good experience, and therefore give it a good rating. I would reccomend that Park, as I think you are most likely to have a good experience there.</p>
+<p><strong>5. Auditing the Machinery (Assumption Testing)</strong></p>
+<p>-A public analytics post is only as trustworthy as the math backing it up. Use standard regression diagnostic plots to check the core assumptions of your model: Linearity, equal variance, and normality of errors. Also be sure to address the independence assumption. -Be honest with your readers! Highlight any assumption violations. Briefly discuss what these data quirks mean for the confidence of your conclusions.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="co">#remove the individual exceptions</span></span>
+<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a>threeless <span class="ot">&lt;-</span> <span class="fu">hatvalues</span>(all_mod) <span class="sc">&lt;</span> <span class="fl">0.999999</span></span>
+<span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-4"><a href="#cb42-4" aria-hidden="true" tabindex="-1"></a><span class="co">#new model without those 3 observations</span></span>
+<span id="cb42-5"><a href="#cb42-5" aria-hidden="true" tabindex="-1"></a>mod_threeless <span class="ot">&lt;-</span> <span class="fu">lm</span>(</span>
+<span id="cb42-6"><a href="#cb42-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">formula</span>(all_mod),</span>
+<span id="cb42-7"><a href="#cb42-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> all_mod<span class="sc">$</span>model[threeless, ]</span>
+<span id="cb42-8"><a href="#cb42-8" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb42-9"><a href="#cb42-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-10"><a href="#cb42-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-11"><a href="#cb42-11" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">2</span>,<span class="dv">2</span>))</span>
+<span id="cb42-12"><a href="#cb42-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-13"><a href="#cb42-13" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(mod_threeless)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="P6AllTrails_files/figure-html/unnamed-chunk-4-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">1</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>In making this model and these plots, I found that several of the trails were the only trail taken from their park. That means they had 100% continuity and no variation, as they were the only trail looked at. The park reflcts that one trail for each of the 3. To deal with that, we temporarily took those three out and made another model to look at the assumptons we are making.</p>
+<p>Now lets look at the line assumptions. First we check linearity. Above in the Residuals vs.&nbsp;Fitted, we look for random scatter. Unfortunately, it does not appear to be randomly scattered. That is violated. This shows us that a change in variables does not neccecarilly stay consistent throughout the whole spread. Maybe an increase from units 1 to 2 is different than increasing unit 9 to 10.</p>
+<p>Second, Independence. As we look at each of these trails, we see that there may be some dependence as many trails come from the same park as other trails we look at. Maybe the specific park locations affect things. However, we did look into the best park, and with that we may see some behind the scenes of the better parks and which park might have trails that are similarly high because of local park related factors. We could consider looking at all of the variables based on park instead of just on their own. That might allow us to see exactly what connections there might be between parks and each other factor.</p>
+<p>Third, look in the QQ residual plot. Does the Normality assumption fit? We look for normally distributed residuals. There is a clear pattern and its not normal distribution. That is violated. However, this could be due to rating being clumped up in values only between 1 and 5. There may only be 5 options that most people will select, so many people will pick each of thos causing clumping.</p>
+<p>Forth, Equal Variance. We look to the Scale location graph to see if it is about equally spread horizontally and vertically. Here we see the spread does not appear very equally spread around. There are some clear patterns. That condition is violated for that. There may be other numbers we can run to check this better, but its important too to note that parks may follow certain trends and won’t expand to chance like other studies and data might.</p>
+<p>In the end, this model may not be the best, but it does draw some intresting questions and show other study that coud be done. We could clearly see that parks data is not the most random spread out data, but parks are often very similar to one another and small variances would change that. We also only look at a slect number of trails, from National Parks. There may be different results if we increased the number of trails in our data, and if we expanded away from National Parks to other types and levels of parks. Perhaps even trying a specific states state and national parks could account for weather and climate differences that would not be possible looking across the vastness of the USA.</p>
+<p>So I ask you, my reader, what makes a difference for you? What features will you seek out as you go forward? What will make or break your park expereince? And Llstly, will you dare to visit the Haleakala National Forrest?</p>
+<p>Thanks for reading!</p>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
